@@ -18,6 +18,29 @@ Arsip ZIP yang diaudit bernama `Chilli Leaf Disease Image Dataset for Classifica
 
 Metadata sumber dan arsip lokal berbeda tiga citra: metadata melaporkan 8.814 citra, sedangkan audit arsip mencatat 8.817 citra valid, termasuk 846 citra Powdery Mildew. Selisih ini dipertahankan sebagai temuan audit; jangan menghapus citra atau mengubah label untuk memaksakan jumlah lain.
 
+## Dataset siap pakai
+
+Untuk setup langsung, unduh [`prepared_dataset.zip` dari Google Drive](https://drive.google.com/file/d/1ZdGxMSNvf9qrw90ZL4ADd94mA5GbSySm/view), lalu letakkan di root checkout. Ukuran file di Drive cocok dengan salinan lokal, yaitu 3.086.059.522 byte; checksum konten di Drive belum diverifikasi. Arsip lokal berisi seluruh 8.817 citra dari `data/extracted/` di bawah folder akar `extracted/`, sehingga dapat diekstrak langsung ke `data/`. ZIP diabaikan oleh Git.
+
+Verifikasi checksum sebelum ekstraksi:
+
+Checksum ini dihitung dari salinan ZIP lokal. Pemeriksaan akan menolak file unduhan yang byte-nya berbeda.
+
+```powershell
+$expected = 'f5747b9a6c66a391dbe2731453c87e5ed1f77c61a7d2b2592177866ff6127538'
+$actual = (Get-FileHash -LiteralPath '.\prepared_dataset.zip' -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw 'SHA-256 prepared_dataset.zip tidak cocok.' }
+Write-Output "SHA-256 cocok: $actual"
+```
+
+Pada checkout yang belum memiliki `data/extracted/`, ekstrak dengan:
+
+```powershell
+Expand-Archive -LiteralPath '.\prepared_dataset.zip' -DestinationPath '.\data'
+```
+
+Arsip siap pakai mempertahankan nama dan byte semua citra sumber. Manifest, label, dan split tidak dibuat ulang.
+
 ## Audit dan manifest
 
 Artefak di `data/processed/` adalah salinan artefak audit dan manifest terverifikasi dari repository referensi. Jangan dibuat ulang, diubah, atau diganti tanpa keputusan pemilik proyek.
@@ -42,7 +65,7 @@ Artefak yang dipertahankan:
 - [Kandidat near-duplicate](data/processed/near_duplicate_candidates.csv)
 - [Distribusi kelas](data/processed/class_distribution.png)
 
-## Menyiapkan data lokal
+## Menyiapkan data dari arsip mentah (alternatif)
 
 Dataset dan gambar hasil ekstraksi tidak disimpan di Git. Simpan ZIP di `data/raw/`, lalu verifikasi arsip di PowerShell:
 

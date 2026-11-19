@@ -9,6 +9,7 @@ __pycache__/
 cache/
 
 # Local dataset and experiment artifacts
+/prepared_dataset.zip
 data/raw/
 data/extracted/
 data/processed/runs/
