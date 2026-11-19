@@ -69,12 +69,11 @@ Gunakan Python 3.10.x dan dependensi yang dipatok di [`requirements.txt`](requir
 
 ```powershell
 py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m ipykernel install --user --name dl-daun-cabai --display-name "Python (DL-Daun-Cabai)"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m ipykernel install --user --name dl-daun-cabai --display-name "Python (DL-Daun-Cabai)"
 ```
 
-Pilih kernel environment tersebut saat membuka notebook. Untuk data di lokasi lain, set `DL_CABAI_DATA_DIR` ke direktori yang memuat folder `extracted/` dan `processed/`.
+Pilih kernel environment tersebut saat membuka notebook. Perintah memakai interpreter `.venv` secara langsung sehingga aktivasi PowerShell tidak diperlukan. Untuk data di lokasi lain, set `DL_CABAI_DATA_DIR` ke direktori yang memuat folder `extracted/` dan `processed/`.
 
 Keputusan eksperimen mengikuti [catatan metodologi pemilik proyek](https://github.com/Mingoming/Deep-Learning-Cabai/blob/main/docs/DL-01-DL-02-decisions.md) dan [notebook canonical pada repository referensi](https://github.com/Mingoming/Deep-Learning-Cabai/blob/main/Klasifikasi_Daun_Cabai.ipynb):
 
@@ -82,6 +81,7 @@ Keputusan eksperimen mengikuti [catatan metodologi pemilik proyek](https://githu
 - Gunakan manifest group-aware yang sama untuk seed 42, 43, dan 44. Jangan membuat split baru.
 - Masukan RGB 224 x 224 dan normalisasi mean/std bobot TorchVision yang dipilih.
 - Training dua tahap: head 3 epoch pada learning rate 0,001, lalu fine-tuning seluruh model 8 epoch pada learning rate 0,0001.
+- Setiap run memakai direktori unik di `data/processed/runs/` dan menghasilkan `best_checkpoint.pth`, `experiment_config.json`, `training_history.json`, serta `training_curves.png`.
 - Batch size 32, AdamW, weight decay 0,0001, label smoothing 0,1, cosine annealing dengan `eta_min=0,000001`.
 - Augmentasi hanya untuk train: horizontal flip 0,5, rotasi +/-15 derajat, brightness 0,2, dan contrast 0,2. Class weight dihitung hanya dari baris train pada seed terkait.
 - Validation Macro-F1 adalah metrik utama untuk memilih checkpoint. Validation loss dan metrik lain bersifat diagnostik.
@@ -126,6 +126,19 @@ Copy-Item Starter.ipynb notebooks\mobilenetv3-small.ipynb
 ```
 
 Sesuaikan dua nama tersebut dengan branch anggota. `Starter.ipynb` tetap menjadi template bersama.
+
+### Staging artefak run
+
+Folder `data/processed/runs/` dan checkpoint diabaikan Git. Untuk mengirim artefak ringan, stage hanya konfigurasi, history, dan kurva dari run yang sedang direview. Ganti nilai `$runDir` dengan satu folder run aktual:
+
+```powershell
+$runDir = 'data/processed/runs/<folder-run-aktual>'
+git add -f -- "$runDir/experiment_config.json" "$runDir/training_history.json" "$runDir/training_curves.png"
+git diff --cached --name-only
+git status --short
+```
+
+Periksa daftar staged sebelum commit. Jangan gunakan `git add -f` pada seluruh folder `runs/` dan jangan stage `best_checkpoint.pth`.
 
 ## Struktur repository
 
