@@ -1,0 +1,25 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+cache/
+
+# Local dataset and experiment artifacts
+data/raw/
+data/extracted/
+data/processed/runs/
+data/processed/torch_hub/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Local settings and operating-system files
+.env
+.DS_Store
+Thumbs.db
