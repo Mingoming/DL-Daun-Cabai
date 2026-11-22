@@ -1,0 +1,101 @@
+[
+  {
+    "stage": "classifier_head",
+    "epoch": 1,
+    "global_epoch": 1,
+    "train_loss": 0.790641,
+    "train_macro_f1": 0.864946,
+    "validation_loss": 0.633689,
+    "validation_macro_f1": 0.949322
+  },
+  {
+    "stage": "classifier_head",
+    "epoch": 2,
+    "global_epoch": 2,
+    "train_loss": 0.608706,
+    "train_macro_f1": 0.949623,
+    "validation_loss": 0.60709,
+    "validation_macro_f1": 0.955269
+  },
+  {
+    "stage": "classifier_head",
+    "epoch": 3,
+    "global_epoch": 3,
+    "train_loss": 0.565106,
+    "train_macro_f1": 0.967489,
+    "validation_loss": 0.575008,
+    "validation_macro_f1": 0.965989
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 1,
+    "global_epoch": 4,
+    "train_loss": 0.665881,
+    "train_macro_f1": 0.918538,
+    "validation_loss": 0.641289,
+    "validation_macro_f1": 0.953954
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 2,
+    "global_epoch": 5,
+    "train_loss": 0.553176,
+    "train_macro_f1": 0.970697,
+    "validation_loss": 0.578857,
+    "validation_macro_f1": 0.966317
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 3,
+    "global_epoch": 6,
+    "train_loss": 0.529664,
+    "train_macro_f1": 0.978802,
+    "validation_loss": 0.561142,
+    "validation_macro_f1": 0.97036
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 4,
+    "global_epoch": 7,
+    "train_loss": 0.510397,
+    "train_macro_f1": 0.986447,
+    "validation_loss": 0.548413,
+    "validation_macro_f1": 0.973787
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 5,
+    "global_epoch": 8,
+    "train_loss": 0.504349,
+    "train_macro_f1": 0.986157,
+    "validation_loss": 0.541078,
+    "validation_macro_f1": 0.97365
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 6,
+    "global_epoch": 9,
+    "train_loss": 0.49832,
+    "train_macro_f1": 0.989019,
+    "validation_loss": 0.541228,
+    "validation_macro_f1": 0.970346
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 7,
+    "global_epoch": 10,
+    "train_loss": 0.493452,
+    "train_macro_f1": 0.99226,
+    "validation_loss": 0.541223,
+    "validation_macro_f1": 0.971873
+  },
+  {
+    "stage": "fine_tune_all",
+    "epoch": 8,
+    "global_epoch": 11,
+    "train_loss": 0.492352,
+    "train_macro_f1": 0.991481,
+    "validation_loss": 0.539511,
+    "validation_macro_f1": 0.9741829045102847
+  }
+]
