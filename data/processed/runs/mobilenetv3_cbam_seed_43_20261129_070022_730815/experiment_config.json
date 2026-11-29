@@ -1,12 +1,14 @@
 {
-  "architecture": "MobileNetV3-Small + CBAM",
+  "model_name": "MobileNetV3-Small + CBAM",
+  "model_slug": "mobilenetv3_cbam",
   "pretrained_weights": "IMAGENET1K_V1",
   "seed": 43,
+  "run_id": "mobilenetv3_cbam_seed_43_20261129_070022_730815",
+  "dataset_archive_sha256": "7b95cbbf3b725d3fc7f7315438efb374c5ce58e226473975a28e5079f7a08c4d",
   "split_manifest": "data/processed/split_manifest.csv",
   "subset_sizes": {
     "train": 5556,
-    "validation": 1191,
-    "test": 1189
+    "validation": 1191
   },
   "input_shape": [
     3,
@@ -26,7 +28,7 @@
     ]
   },
   "batch_size": 32,
-  "baseline_config": {
+  "training_config": {
     "head_epochs": 3,
     "head_learning_rate": 0.001,
     "fine_tune_epochs": 8,
@@ -49,26 +51,21 @@
     1.2396252155303955,
     1.5694915056228638
   ],
-  "parameter_count": 1565576,
-  "cbam": {
-    "placement": "after MobileNetV3-Small features, before global average pooling",
-    "channels": 576,
-    "reduction_ratio": 16,
-    "spatial_kernel_size": 7,
-    "parameter_count": 41570,
-    "built_in_se_retained": true
-  },
   "selection_metric": "validation_macro_f1",
   "device": "cuda",
-  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
   "pytorch": "2.10.0+cu128",
   "torchvision": "0.25.0+cu128",
-  "started_at": "2026-11-15T15:25:55+08:00",
+  "started_at": "2026-11-29T07:00:22+08:00",
   "status": "completed",
-  "training_duration_seconds": 2745.12,
-  "best_stage": "fine_tune_all",
-  "best_epoch": 8,
-  "best_validation_macro_f1": 0.9741829045102847,
+  "completed_at": "2026-11-29T07:27:58+08:00",
+  "training_duration_seconds": 1655.29,
+  "best_stage": "fine_tune",
+  "best_epoch": 6,
+  "best_global_epoch": 9,
+  "best_validation_macro_f1": 0.9784262180328369,
+  "best_validation_loss": 0.5464256591500604,
   "best_checkpoint": "best_checkpoint.pth",
-  "run_id": "mobilenet_v3_small_cbam_seed_43_20261115_161240_183729"
+  "history_file": "training_history.json",
+  "curves_file": "training_curves.png"
 }
