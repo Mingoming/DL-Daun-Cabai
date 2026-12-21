@@ -1,0 +1,88 @@
+{
+  "model_name": "MobileNetV3-Small",
+  "model_slug": "mobilenetv3-small",
+  "pretrained_weights": "IMAGENET1K_V1",
+  "seed": 44,
+  "run_id": "mobilenetv3-small_seed_44_20261221_080411_853175",
+  "dataset_archive_sha256": "7b95cbbf3b725d3fc7f7315438efb374c5ce58e226473975a28e5079f7a08c4d",
+  "split_manifest": "data/processed/split_manifest.csv",
+  "subset_sizes": {
+    "train": 5556,
+    "validation": 1191
+  },
+  "input_shape": [
+    3,
+    224,
+    224
+  ],
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "batch_size": 32,
+  "training_config": {
+    "head_epochs": 3,
+    "head_learning_rate": 0.001,
+    "fine_tune_epochs": 8,
+    "fine_tune_learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.1,
+    "cosine_eta_min": 1e-06
+  },
+  "augmentation": {
+    "horizontal_flip": 0.5,
+    "rotation_degrees": 15,
+    "brightness": 0.2,
+    "contrast": 0.2
+  },
+  "class_weights": [
+    1.0334821939468384,
+    0.7860780954360962,
+    0.8357400894165039,
+    0.8929604887962341,
+    1.2396252155303955,
+    1.5694915056228638
+  ],
+  "selection_metric": "validation_macro_f1",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "pytorch": "2.10.0+cu128",
+  "torchvision": "0.25.0+cu128",
+  "started_at": "2026-12-21T08:04:11+08:00",
+  "status": "completed",
+  "completed_at": "2026-12-21T08:52:27+08:00",
+  "training_duration_seconds": 2895.81,
+  "best_stage": "fine_tune",
+  "best_epoch": 8,
+  "best_global_epoch": 11,
+  "best_validation_macro_f1": 0.9756930470466614,
+  "best_validation_loss": 0.542933211668913,
+  "best_checkpoint": "best_checkpoint.pth",
+  "history_file": "training_history.json",
+  "curves_file": "training_curves.png",
+  "g2_provenance": {
+    "source_commit": "2449782733314ddcfa8f9501e32eeaf3ed4df933",
+    "notebook_sha256": "212201417dcccb158b6b7888ed5370dda907f5f8e9c837a5bb07bc1038ba075f",
+    "split_manifest_sha256": "5de263f5d25e53a9d37003796a4fba0b40b4ca982c5f0dbc10541fec79bb3019",
+    "pretrained_weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+    "checkpoint_sha256": "28abb6f6fed082a0bab2a54b5e8cb3fbe6c525950caca2b77c58a9a0792ff383",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "dataloader_workers": 0,
+    "training_run_selection": [
+      42,
+      43,
+      44
+    ],
+    "metadata_recorded_after_training": true,
+    "notebook_sha256_scope": "git_blob_normalized",
+    "notebook_worktree_sha256": "27e741d38043fd55b16b3e4b982333b2a2636d149d35fcad09f6cf96dd4a6293"
+  }
+}
