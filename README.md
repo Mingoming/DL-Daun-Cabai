@@ -168,7 +168,6 @@ Periksa daftar staged sebelum commit. Jangan gunakan `git add -f` pada seluruh f
 ```text
 .
 ├── .gitignore
-├── AGENTS.md
 ├── README.md
 ├── Starter.ipynb
 ├── requirements.txt
