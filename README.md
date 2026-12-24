@@ -135,7 +135,7 @@ requirements.txt                    # environment eksperimen lengkap
 README.md                           # panduan dan atribusi
 ```
 
-Run folder diabaikan secara default; hanya artefak yang telah dipilih yang terlacak. Checkpoint, gambar mentah/ekstraksi, cache dan environment lokal tidak disimpan di Git. Ikuti `AGENTS.md` untuk staging artefak baru dan workflow anggota.
+Run folder diabaikan secara default; hanya artefak yang telah dipilih yang terlacak. Checkpoint, gambar mentah/ekstraksi, cache dan environment lokal tidak disimpan di Git.
 
 ## Keterbatasan
 
