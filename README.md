@@ -1,8 +1,38 @@
-# DL-Daun-Cabai
+# DL-Daun-Cabai: laporan final
 
-Repositori kolaborasi untuk membandingkan empat arsitektur CNN pada klasifikasi enam kondisi daun cabai. Setiap anggota bekerja pada branch dan notebook model masing-masing, memakai dataset, manifest, dan protokol yang sama.
+Perbandingan empat CNN untuk klasifikasi enam kondisi daun cabai dengan tiga seed. Notebook utama: [Final.ipynb](Final.ipynb). Report menampilkan artefak historis Progress 3; angka di bawah bukan hasil evaluasi baru.
 
-Fondasi ini hanya menyiapkan pipeline bersama. Belum ada training baru atau hasil anggota yang diklaim. `Starter.ipynb` sengaja tidak memuat implementasi arsitektur, bobot model, atau output eksperimen.
+## Hasil utama
+
+Mean +/- sample SD untuk tiga seed dari `progress3_final_results.json`:
+
+| Model | Validation Macro-F1 | Test accuracy | Test Macro-F1 | Parameter |
+|---|---:|---:|---:|---:|
+| ResNet-50 | 0.9818 +/- 0.0027 | 0.9807 +/- 0.0022 | 0.9822 +/- 0.0020 | 23,520,326 |
+| EfficientNet-B0 | 0.9802 +/- 0.0014 | 0.9731 +/- 0.0037 | 0.9747 +/- 0.0039 | 4,015,234 |
+| MobileNetV3-Small | 0.9776 +/- 0.0017 | 0.9728 +/- 0.0024 | 0.9751 +/- 0.0019 | 1,524,006 |
+| MobileNetV3-Small + CBAM | 0.9768 +/- 0.0020 | 0.9734 +/- 0.0018 | 0.9753 +/- 0.0016 | 1,565,576 |
+
+ResNet-50 mencatat mean test Macro-F1 tertinggi pada hasil historis ini. CBAM menambah 41.570 parameter pada MobileNetV3-Small; delta test Macro-F1 berpasangan rata-rata +0.000215, dengan tanda yang tidak konsisten di tiga seed. Lihat notebook untuk per seed, kurva, benchmark dan confusion matrix.
+
+## Membuka notebook: Report ringan
+
+Buka `Final.ipynb` di VS Code dengan ekstensi Jupyter atau Jupyter Notebook. Output Report tersimpan di notebook. Untuk menjalankan ulang pada Windows dari root checkout, jika `.venv` belum ada, buat environment khusus dan pasang hanya paket Report berikut (tidak memasang PyTorch/CUDA):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install ipykernel==7.3.0 nbclient==0.11.0 nbformat==5.10.4
+```
+
+Pilih interpreter `.venv` sebagai kernel, biarkan `MODE = "report"` dan `RUN_TRAINING = False`, lalu jalankan sel berurutan. Report membaca 12 config/history/kurva dan JSON final yang terlacak, tanpa gambar dataset atau checkpoint. Hasil final dikunci ke SHA-256 isi JSON pada basis `bec12b4` dengan normalisasi line ending.
+
+## Reproduce dan training opsional
+
+Reproduce belum diuji karena 12 checkpoint final belum tersedia. Minta kepada Amanta semua `best_checkpoint.pth` untuk run ID yang tepat di `progress3_final_results.json`, serta JSON tepercaya berisi tepat 12 pasangan `"run_id": "sha256"`. Simpan tiap checkpoint pada folder run yang cocok dan atur `DL_CABAI_CHECKPOINT_HASHES` ke path JSON. Gunakan Python 3.10 dan environment terpisah dengan seluruh paket pada [requirements.txt](requirements.txt), termasuk PyTorch dan torchvision; jangan mengubah environment Report. Untuk dataset eksternal, `DL_CABAI_DATA_DIR` menunjuk folder yang berisi `processed/` dan `extracted/`.
+
+Set `MODE = "reproduce"` hanya setelah bahan tersedia dan biarkan `RUN_TRAINING = False`. Notebook memeriksa hash JSON final, identitas 12 checkpoint dan manifest, hash gambar validation/test, jumlah sampel, metrik dan confusion matrix. Loss dibandingkan dengan toleransi 1e-4, accuracy dan metrik makro 1e-6, serta support dan confusion matrix secara persis. Perbedaan dapat terjadi antar-perangkat atau versi; hasil dilaporkan sebagai perbedaan, bukan otomatis diubah. Tidak ada hasil historis yang ditimpa. Benchmark pada Report bersifat historis, bukan benchmark ulang.
+
+Training baru tersedia hanya dengan `RUN_TRAINING = True` pada mode Report dan pemilihan model/seed eksplisit. Fitur ini belum dijalankan pada finalisasi; ia memakai folder run baru dan bukan pengganti checkpoint historis.
 
 ## Sumber dataset dan atribusi
 
@@ -86,99 +116,27 @@ Ekstrak ZIP luar ke folder sementara. Arsip itu berisi empat ZIP kelas dan dua f
 
 Kolom `relative_path` dalam manifest relatif terhadap `data/extracted/`. Contoh: `Bacterial Spot/Bacterial_Spot_001.jpg` harus tersedia di `data/extracted/Bacterial Spot/Bacterial_Spot_001.jpg`.
 
-## Environment dan protokol eksperimen
+## Protokol eksperimen
 
-Gunakan Python 3.10.x dan dependensi yang dipatok di [`requirements.txt`](requirements.txt). Contoh environment lokal di Windows:
-
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m ipykernel install --user --name dl-daun-cabai --display-name "Python (DL-Daun-Cabai)"
-```
-
-Pilih kernel environment tersebut saat membuka notebook. Perintah memakai interpreter `.venv` secara langsung sehingga aktivasi PowerShell tidak diperlukan. Untuk data di lokasi lain, set `DL_CABAI_DATA_DIR` ke direktori yang memuat folder `extracted/` dan `processed/`.
-
-Keputusan eksperimen mengikuti [catatan metodologi pemilik proyek](https://github.com/Mingoming/Deep-Learning-Cabai/blob/main/docs/DL-01-DL-02-decisions.md) dan [notebook canonical pada repository referensi](https://github.com/Mingoming/Deep-Learning-Cabai/blob/main/Klasifikasi_Daun_Cabai.ipynb):
-
-- Empat perbandingan: MobileNetV3-Small (`IMAGENET1K_V1`), ResNet-50 (`IMAGENET1K_V2`), EfficientNet-B0 (`IMAGENET1K_V1`), dan MobileNetV3-Small + CBAM (`IMAGENET1K_V1`). Implementasi tiap arsitektur dibuat hanya pada notebook milik anggota.
-- Gunakan manifest group-aware yang sama untuk seed 42, 43, dan 44. Jangan membuat split baru.
-- Masukan RGB 224 x 224 dan normalisasi mean/std bobot TorchVision yang dipilih.
-- Training dua tahap: head 3 epoch pada learning rate 0,001, lalu fine-tuning seluruh model 8 epoch pada learning rate 0,0001.
-- Setiap run memakai direktori unik di `data/processed/runs/` dan menghasilkan `best_checkpoint.pth`, `experiment_config.json`, `training_history.json`, serta `training_curves.png`.
-- Batch size 32, AdamW, weight decay 0,0001, label smoothing 0,1, cosine annealing dengan `eta_min=0,000001`.
-- Augmentasi hanya untuk train: horizontal flip 0,5, rotasi +/-15 derajat, brightness 0,2, dan contrast 0,2. Class weight dihitung hanya dari baris train pada seed terkait.
-- Validation Macro-F1 adalah metrik utama untuk memilih checkpoint. Validation loss dan metrik lain bersifat diagnostik.
-- Test set tidak digunakan untuk memilih arsitektur, hyperparameter, atau checkpoint. Simpan untuk evaluasi akhir setelah pilihan model dibekukan.
-
-Nilai epoch dan hyperparameter di atas adalah konfigurasi awal yang disetujui proyek, bukan klaim hasil baru. Saat konfigurasi berubah, catat alasannya dan koordinasikan perubahan yang memengaruhi perbandingan agar semua model tetap memakai protokol yang sama.
-
-## Workflow anggota
-
-Setiap anggota memakai satu branch model yang sudah disiapkan dari commit fondasi yang sama:
-
-| Branch | Notebook kerja |
-|---|---|
-| `model/mobilenetv3-small` | `notebooks/mobilenetv3-small.ipynb` |
-| `model/resnet50` | `notebooks/resnet50.ipynb` |
-| `model/efficientnet-b0` | `notebooks/efficientnet-b0.ipynb` |
-| `model/mobilenetv3-cbam` | `notebooks/mobilenetv3-cbam.ipynb` |
-
-Langkah kerja:
-
-1. Clone repository dan checkout branch anggota:
-
-   ```powershell
-   git clone https://github.com/Mingoming/DL-Daun-Cabai.git
-   cd DL-Daun-Cabai
-   git switch --track origin/model/mobilenetv3-small
-   ```
-
-   Ganti nama branch pada perintah sesuai pembagian anggota.
-
-2. Buat `notebooks/`, lalu salin `Starter.ipynb` ke nama notebook pada tabel. Jangan mengembangkan arsitektur di `Starter.ipynb`.
-3. Implementasikan hanya model yang menjadi tanggung jawab anggota. Ulangi untuk seed 42, 43, dan 44; panggil `seed_everything(seed)` sebelum inisialisasi model agar bobot head ikut reproducible. Gunakan fungsi data, training, dan evaluasi bersama.
-4. Jalankan training secara eksplisit setelah data dan environment siap. Simpan bobot serta cache lokal saja. Gunakan validation untuk pemilihan checkpoint; jangan membuka test set sebelum evaluasi akhir tim.
-5. Simpan konfigurasi, riwayat, grafik, dan hasil yang benar-benar dihasilkan oleh anggota pada notebook/branch tersebut. Jangan menyalin atau mengatribusikan output eksperimen repository referensi sebagai hasil baru.
-6. Commit notebook model dan artefak ringan yang disepakati, lalu buat Pull Request dari branch anggota ke `main`. Jangan sertakan dataset mentah, gambar hasil ekstraksi, checkpoint, cache, atau `.venv`.
-
-Contoh perintah untuk langkah penyalinan di PowerShell:
-
-```powershell
-New-Item -ItemType Directory -Force notebooks | Out-Null
-Copy-Item Starter.ipynb notebooks\mobilenetv3-small.ipynb
-```
-
-Sesuaikan dua nama tersebut dengan branch anggota. `Starter.ipynb` tetap menjadi template bersama.
-
-### Staging artefak run
-
-Folder `data/processed/runs/` dan checkpoint diabaikan Git. Untuk mengirim artefak ringan, stage hanya konfigurasi, history, dan kurva dari run yang sedang direview. Ganti nilai `$runDir` dengan satu folder run aktual:
-
-```powershell
-$runDir = 'data/processed/runs/<folder-run-aktual>'
-git add -f -- "$runDir/experiment_config.json" "$runDir/training_history.json" "$runDir/training_curves.png"
-git diff --cached --name-only
-git status --short
-```
-
-Periksa daftar staged sebelum commit. Jangan gunakan `git add -f` pada seluruh folder `runs/` dan jangan stage `best_checkpoint.pth`.
+- Manifest group-aware seed 42, 43, 44; per seed 5.556 train, 1.191 validation, 1.189 test. Tidak membuat split baru.
+- RGB 224 x 224, normalisasi ImageNet, augmentasi horizontal flip 0.5, rotasi +/-15 derajat, brightness dan contrast 0.2 pada train saja; bobot kelas dari train saja.
+- Dua tahap: head 3 epoch dengan LR 0.001, lalu fine-tuning 8 epoch dengan LR 0.0001; batch 32, AdamW, weight decay 0.0001, label smoothing 0.1, cosine annealing eta_min 0.000001.
+- Pemilihan checkpoint berdasarkan validation Macro-F1. Test terkunci sampai model dan checkpoint dibekukan; jangan memakai test untuk memilih ulang model atau hyperparameter.
 
 ## Struktur repository
 
 ```text
-.
-├── .gitignore
-├── AGENTS.md
-├── README.md
-├── Starter.ipynb
-├── requirements.txt
-└── data/
-    └── processed/
-        ├── audit.json
-        ├── class_distribution.png
-        ├── exact_duplicates.csv
-        ├── near_duplicate_candidates.csv
-        └── split_manifest.csv
+Final.ipynb                         # narasi final, Report dan gerbang Reproduce
+Starter.ipynb                       # fondasi notebook bersama
+notebooks/                          # empat notebook model dan evaluasi historis
+data/processed/                     # audit, manifest dan artefak ringkas terlacak
+data/processed/runs/                # config, history, kurva dan hasil final terpilih terlacak
+requirements.txt                    # environment eksperimen lengkap
+README.md                           # panduan dan atribusi
 ```
 
-`data/raw/`, `data/extracted/`, folder run, checkpoint, cache, dan environment lokal diabaikan oleh Git.
+Run folder diabaikan secara default; hanya artefak yang telah dipilih yang terlacak. Checkpoint, gambar mentah/ekstraksi, cache dan environment lokal tidak disimpan di Git. Ikuti `AGENTS.md` untuk staging artefak baru dan workflow anggota.
+
+## Keterbatasan
+
+Hasil berasal dari satu dataset; dHash adalah heuristik dan tidak membuktikan independensi biologis foto. Ada perbedaan jumlah citra pada metadata sumber dan audit arsip. Hanya tiga seed digunakan dan latensi historis bergantung perangkat. Hasil test dan benchmark merupakan catatan historis, belum diverifikasi ulang dengan checkpoint asli.
